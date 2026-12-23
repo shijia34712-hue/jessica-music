@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>佳佳 Jessica Chang｜歌唱・音樂劇・阿卡貝拉・兒童歌唱與鋼琴工作室</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              rose: {
+                dusty: '#C47B8B',
+                deep: '#9E5668',
+                soft: '#F8ECEF',
+                blush: '#EFE0E4',
+              },
+              ivory: {
+                base: '#FDF9F7',
+                warm: '#F7EFEA',
+                card: '#FFFFFF',
+              },
+              cocoa: {
+                ink: '#3A2A2E',
+                muted: '#6E585E',
+                light: '#947C82',
+              },
+              champagne: '#C69C72',
+            },
+            fontFamily: {
+              serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+              display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+            },
+            boxShadow: {
+              soft: '0 10px 30px -10px rgba(158, 86, 104, 0.12)',
+              card: '0 6px 24px -8px rgba(58, 42, 46, 0.08)',
+              float: '0 18px 40px -12px rgba(58, 42, 46, 0.18)',
+            },
+          },
+        },
+      };
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+    body {
+      background-color: var(--bg-base, #FDF7F8);
+      color: #3A2A2E;
+      font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      line-height: 1.75;
+      margin: 0;
+    }
+    .edit-active [data-editable="true"] {
+      outline: 1.5px dashed #C47B8B;
+      outline-offset: 4px;
+      border-radius: 6px;
+      background-color: rgba(248, 236, 239, 0.55);
+      cursor: text;
+      transition: background-color 0.2s ease, outline-color 0.2s ease;
+    }
+    .edit-active [data-editable="true"]:hover {
+      background-color: rgba(248, 236, 239, 0.9);
+      outline-color: #9E5668;
+    }
+    .edit-active [data-editable="true"]:focus {
+      outline: 2px solid #9E5668;
+      background-color: #FFFFFF;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #DFC6CD;
+      border-radius: 9999px;
+    }
+    .theme-powder {
+      --bg-base: #FDF7F8;
+      --bg-warm: #F9EFF2;
+      --accent-main: #C97A8E;
+      --accent-deep: #A35569;
+      --accent-soft: #FBE9EE;
+    }
+    .theme-sakura {
+      --bg-base: #FFF9FA;
+      --bg-warm: #FCEFF2;
+      --accent-main: #D48A9C;
+      --accent-deep: #AC6074;
+      --accent-soft: #FDECEF;
+    }
+    .theme-velvet {
+      --bg-base: #FCF8F7;
+      --bg-warm: #F6ECEA;
+      --accent-main: #B86B7E;
+      --accent-deep: #8E4759;
+      --accent-soft: #F5E4E8;
+    }
+  </style>
+</head>
+<body class="theme-powder antialiased selection:bg-rose-blush selection:text-rose-deep">
+  <div id="app"></div>
+
+  <script>
+    const INITIAL_DATA = {
+      theme: 'powder',
+      brandName: 'Jessica Chang Vocal & Music',
+      teacherName: '佳佳 Jessica Chang',
+      heroBadge: '音樂劇聲樂碩士 ・ 心理輔導＋音樂雙專業 ・ 兒童歌唱與鋼琴',
+      heroTitleLine1: '讓每一道聲音與旋律，',
+      heroTitleLine2: '都成為最動人的舞台故事。',
+      heroSubtitle:
+        '你好，我是佳佳（Jessica）。畢業於上海音樂學院 音樂劇聲樂碩士 與 中國文化大學 心理輔導、音樂雙專業；結合美聲花腔女高音、音樂劇主演與聲樂指導、阿卡貝拉國際獎項與演唱會和聲實戰，並開設成人歌唱、兒童音樂歌唱啟蒙與兒童鋼琴個別指導，陪你在溫暖而有方法的引導中自在發聲與演奏。',
+      stats: [
+        { id: 's1', value: '2026', label: '周興哲巡演和聲與舞台實戰' },
+        { id: 's2', value: '7 座', label: '聲樂與阿卡貝拉海內外獎項' },
+        { id: 's3', value: '4 大', label: '音樂劇・美聲・阿卡貝拉・和聲' },
+        { id: 's4', value: '雙專業', label: '心理輔導＋音樂溫暖陪伴' },
+      ],
+      specialtiesHeading: {
+        eyebrow: 'VOCAL & MUSICAL SPECIALTIES',
+        title: '四大音樂專長與教學特色',
+        desc: '從音樂劇主演、美聲花腔女高音、阿卡貝拉成員到大型演唱會和聲，並結合心理輔導背景，為成人與兒童建立健康、有自信的音樂表達。',
+      },
+      specialties: [
+        {
+          id: 'sp-musical',
+          tag: 'Musical Theatre',
+          title: '音樂劇與戲劇演唱',
+          desc: '結合上海音樂學院音樂劇聲樂碩士訓練與《真善美》Maria、《歌劇魅影》Christine、《魔法黑森林》聲樂指導經驗，引導聲音角色轉換、咬字張力與情感敘事。',
+        },
+        {
+          id: 'sp-belcanto',
+          tag: 'Bel Canto & Coloratura',
+          title: '美聲與花腔女高音',
+          desc: '以科學發聲與古典美聲基礎為根基，訓練氣息支撐、頭腔與混聲平衡、音域延伸與靈活度，讓高音與花腔線條清亮穩定不緊繃。',
+        },
+        {
+          id: 'sp-acappella',
+          tag: 'A Cappella & Harmony',
+          title: '阿卡貝拉與多聲部和聲',
+          desc: '擁有世界盃現代阿卡貝拉銀牌、臺灣盃總決賽冠軍與仁川國際賽第三名實戰經驗，培養精準音準、和聲聽力、節奏律動與團體默契。',
+        },
+        {
+          id: 'sp-live',
+          tag: 'Live Backing & Pop',
+          title: '演唱會和聲與流行實戰',
+          desc: '累積 2026 年周興哲《Odyssey·旅程》巡迴演唱會和聲與錄音棚經驗，掌握麥克風控制、和聲編唱、風格詮釋與舞台臨場穩定度。',
+        },
+      ],
+      psychNote:
+        '【心理輔導 × 音樂 雙專業亮點】許多學生與孩子在唱歌或彈琴時，真正的卡關來自「怕唱錯、怕高音破音、怕上台緊張或害怕犯錯」。憑藉心理輔導背景，我會先傾聽你的狀態與情緒，用溫和、不施壓的方式建立安全感與自信。',
+      education: [
+        {
+          id: 'edu-1',
+          degree: '音樂劇聲樂 碩士',
+          school: '上海音樂學院',
+          note: '專攻音樂劇聲樂詮釋、角色演唱與舞台表演訓練',
+        },
+        {
+          id: 'edu-2',
+          degree: '心理輔導系 與 音樂系 雙專業',
+          school: '中國文化大學',
+          note: '兼顧專業音樂訓練與心理輔導素養，擅長舞台心理調適與兒童引導',
+        },
+      ],
+      teachingExperience: [
+        { id: 'te-1', org: '金山高中', role: '音樂老師' },
+        { id: 'te-2', org: '愛作劇（上海）', role: '聲樂指導老師' },
+        { id: 'te-3', org: '大鯨魚歡唱團（上海）', role: '聲樂指導老師' },
+        { id: 'te-4', org: '寶麗呈（上海）', role: '聲樂指導老師' },
+        { id: 'te-5', org: '上海四所國高中音樂劇社團', role: '音樂劇社團指導老師' },
+      ],
+      // kind: 'award' | 'performance' | 'coaching'
+      timeline: [
+        { id: 't-2026-1', year: '2026年', kind: 'performance', featured: true, title: '周興哲《Odyssey·旅程》巡迴演唱會 擔任和聲歌手', detail: '大型巡迴演唱會現場和聲演唱與舞台演出實戰' },
+        { id: 't-2025-1', year: '2025年', kind: 'performance', featured: true, title: '中山堂 成功愛樂合唱團《眾蝶花語》之《真善美》音樂劇 主演 Maria', detail: '於台北中山堂擔綱經典音樂劇女主角 Maria' },
+        { id: 't-2024-1', year: '2024年', kind: 'coaching', featured: true, title: '音樂劇《魔法黑森林》（Into the Woods）聲樂指導', detail: '協助演員建立角色音色、和聲層次與音樂劇唱法' },
+        { id: 't-2024-2', year: '2024年', kind: 'performance', featured: true, title: '上海音樂學院《歌劇魅影》中文版 （碩士音樂會） 擔任 Christine', detail: '挑戰高難度女高音與戲劇轉折角色 Christine' },
+        { id: 't-2024-3', year: '2024年', kind: 'performance', featured: false, title: '逆水寒遊戲《落潮生》錄製', detail: '參與遊戲原聲歌曲錄音演唱製作' },
+        { id: 't-2024-4', year: '2024年', kind: 'performance', featured: false, title: '參演音樂劇《金陵十三釵》', detail: '參與電影改編的音樂劇舞台演出與戲劇呈現' },
+        { id: 't-2024-5', year: '2024年', kind: 'performance', featured: false, title: '上海音樂學院 國際音樂劇節 工作坊演唱者', detail: '參與國際音樂劇節工作坊展演與交流' },
+        { id: 't-2024-6', year: '2024年', kind: 'performance', featured: false, title: 'De Beers 高級珠寶品牌晚宴 演出嘉賓', detail: '受邀擔任高端品牌晚宴演唱嘉賓' },
+        { id: 't-2024-7', year: '2024年', kind: 'performance', featured: false, title: '福建聲協 閩臺(福鼎)少數民族合唱展演', detail: '參與兩岸合唱與聲樂交流展演' },
+        { id: 't-2024-8', year: '2024年', kind: 'performance', featured: false, title: '錄製 上海音樂廳「上台」演出', detail: '於上海音樂廳參與「上台」系列演出錄製' },
+        { id: 't-2024-9', year: '2024年', kind: 'performance', featured: false, title: '經典974新年音樂會 嘉賓', detail: '受邀參與知名廣播電台音樂會演出' },
+        { id: 't-2024-10', year: '2024年', kind: 'performance', featured: false, title: '上海林肯爵士中心 演出嘉賓', detail: '於林肯爵士中心舞台擔任演出嘉賓' },
+        { id: 't-2024-11', year: '2024年', kind: 'coaching', featured: false, title: '音樂劇《身在高地》（In the Heights）聲樂指導', detail: '擔任音樂劇聲樂指導，強化節奏與說唱唱法' },
+        { id: 't-2023-1', year: '2023年', kind: 'award', featured: true, title: '臺協台商好聲音比賽 第一名', detail: '榮獲歌唱比賽第一名' },
+        { id: 't-2023-2', year: '2023年', kind: 'award', featured: true, title: '韓中國際聲樂比賽 流行演唱青年組 一等獎', detail: '於韓中國際聲樂比賽流行演唱青年組奪得一等獎' },
+        { id: 't-2023-3', year: '2023年', kind: 'performance', featured: false, title: '上海音樂廳《音樂午茶》演出者', detail: '於上海音樂廳《音樂午茶》系列登台演出' },
+        { id: 't-2023-4', year: '2023年', kind: 'performance', featured: false, title: '校園音樂劇（成都）講論會 演出嘉賓', detail: '受邀參與校園音樂劇講論會示範與演出' },
+        { id: 't-2023-5', year: '2023年', kind: 'performance', featured: false, title: '上海音樂學院 國際音樂劇節 工作坊演唱者', detail: '擔任國際音樂劇節工作坊演唱嘉賓' },
+        { id: 't-2023-6', year: '2023年', kind: 'performance', featured: false, title: '上海老歌音樂劇《畫廊遺夢》飾演狄安娜', detail: '飾演音樂劇《畫廊遺夢》女主角' },
+        { id: 't-2021-1', year: '2021年', kind: 'award', featured: true, title: '華岡之星協奏曲比賽 聲樂組 第一名', detail: '榮獲華岡之星協奏曲比賽聲樂組第一名' },
+        { id: 't-2020-1', year: '2020年', kind: 'award', featured: false, title: '客家A Cappella大賽 優等', detail: '於客家阿卡貝拉大賽榮獲優等' },
+        { id: 't-2017-1', year: '2017年', kind: 'award', featured: true, title: '韓國仁川機場國際A Cappella大賽 第三名', detail: '代表站上國際阿卡貝拉舞台並榮獲第三名' },
+        { id: 't-2016-1', year: '2016年', kind: 'award', featured: true, title: '世界盃現代A Cappella大賽 銀牌獎', detail: '榮獲世界盃現代阿卡貝拉大賽銀牌獎' },
+        { id: 't-2016-2', year: '2016年', kind: 'award', featured: true, title: '臺灣盃現代阿卡貝拉大賽總決賽 冠軍', detail: '奪得臺灣盃現代阿卡貝拉大賽總決賽冠軍' },
+        { id: 't-2016-3', year: '2016年', kind: 'performance', featured: false, title: '受《中天新聞-文茜的夢想驛站》報導', detail: '獲《文茜的夢想驛站》專題報導肯定' },
+      ],
+      locations: {
+        homeTitle: '老師工作室 / 陽光 Park 社區',
+        homeBadge: '價格較優惠・陽光 Park 專屬折扣＆體驗課優惠',
+        homeDesc:
+          '位於社區與居家環境，雖然離市中心較遠，但社區住戶多、氛圍自在溫馨，對老師與鄰近學生都很方便。陽光 Park 社區住戶享有專屬社區優惠價與體驗課優惠，適合想就近上課、輕鬆起步或先試聽體驗的學員與家長。',
+        huangshiTitle: '科技大樓・黃石音樂教室',
+        huangshiBadge: '交通便利・每節另加收 $200 場地費',
+        huangshiDesc:
+          '位於捷運科技大樓站附近，通勤與轉乘便利，適合住在市區或沿線、希望在正式琴房／教室空間上課的學員。因需支付教室租借場地成本，每堂課學費需另加收 $200 場地費。',
+        huangshiExtraFee: 200,
+        sunshineDiscountPerSession: 200,
+      },
+      courses: [
+        {
+          id: 'c-adult-vocal',
+          name: '成人一對一歌唱・音樂劇・美聲指導',
+          duration: '50 分鐘 / 堂',
+          basePrice: 1400,
+          trialBasePrice: 1200,
+          popular: true,
+          tag: '流行・音樂劇・美聲・和聲',
+          desc: '依你的嗓音條件與目標客製：解決喉嚨緊繃與高音瓶頸、訓練音樂劇詮釋、美聲花腔基礎、音準聽力或麥克風流行演唱。',
+          points: ['一對一客製化發聲與曲目設計', '支援音樂劇／美聲／流行／和聲方向', '提供重點回饋與練習方向'],
+        },
+        {
+          id: 'c-kids-vocal',
+          name: '兒童與青少年音樂歌唱啟蒙課程',
+          duration: '45 分鐘 / 堂',
+          basePrice: 1000,
+          trialBasePrice: 800,
+          popular: true,
+          tag: '建議 5–18 歲',
+          desc: '以律動與趣味發聲遊戲取代死板練習，在安全不壓迫幼童聲帶的前提下建立音準、節奏感與自信表達。',
+          points: ['以鼓勵正向教學，啟發兒童熱忱', '結合律動、童謠與音樂劇小品', '心理輔導背景陪伴建立自信'],
+        },
+        {
+          id: 'c-kids-piano',
+          name: '兒童鋼琴個別指導課程',
+          duration: '45 分鐘 / 堂',
+          basePrice: 900,
+          trialBasePrice: 700,
+          popular: false,
+          tag: '建議 5 歲以上・零基礎可',
+          desc: '從坐姿手型、五線譜視奏、節奏感與基礎樂理開始，循序漸進彈奏童謠、古典小品與喜歡的流行旋律，培養耐心與音樂素養。',
+          points: ['建立正確手型、觸鍵與視奏習慣', '兼顧基礎樂理與曲目音樂性', '提供家長陪伴練琴的溫和建議'],
+        },
+        {
+          id: 'c-audition-harmony',
+          name: '比賽衝刺・升學／音樂劇徵選・教學進修',
+          duration: '50 分鐘 / 堂',
+          basePrice: 2000,
+          trialBasePrice: 1800,
+          popular: false,
+          tag: '進階實戰・舞台心理',
+          desc: '針對歌唱比賽、音樂劇徵選、升學曲目或阿卡貝拉／和聲實戰需求進行密集打磨，並運用聲樂技巧協助克服困難點。',
+          points: ['選曲策略、戲劇張力與舞台呈現精修', '賽前／徵選前心理調適與呼吸穩態訓練', '可彈性安排單堂加強或期數衝刺'],
+        },
+      ],
+      rules: [
+        {
+          id: 'r-1',
+          title: '上課地點與費用說明',
+          content:
+            '於「老師工作室／陽光 Park 社區」上課享有較優惠的學費方案(＊對狗毛過敏或怕狗者請勿選此地點！)；若為「陽光 Park」社區住戶，預約時請主動告知，可享專屬社區優惠價與體驗課優惠。若選擇於「科技大樓・黃石音樂教室」上課，因教室場地租借成本，每節課需另加收 $200 場地費。',
+        },
+        {
+          id: 'r-2',
+          title: '體驗課預約與優惠規則',
+          content:
+            '歡迎新同學與兒童家長先預約體驗課，了解彼此教學節奏與課程方向。體驗課採預約制，每位新學員／孩童限享一次體驗優惠價；完成預約後如需改期，請於上課前 24 小時透過官方 LINE 聯繫協調。',
+        },
+        {
+          id: 'r-3',
+          title: '請假、調課與遲到規範',
+          content:
+            '正式課程如需請假或調課，請盡量於上課前 24 小時告知，可於當期／約定效期內安排補課；若因突發疾病或緊急狀況無法提前 24 小時通知，請儘早聯繫並提供相關說明。若學員遲到，課程將依原定結束時間進行，以利後續時段銜接。',
+        },
+        {
+          id: 'r-4',
+          title: '兒童課程與家長陪伴建議',
+          content:
+            '兒童音樂歌唱與兒童鋼琴課程重視快樂探索與穩定習慣。低齡學童歡迎家長陪同或於課後了解當日練習重點；在家練琴建議每次 10–20 分鐘、重質不重量，避免過度催促造成孩子對音樂產生抗拒。',
+        },
+      ],
+      articles: [
+        {
+          id: 'art-1',
+          category: '舞台心理',
+          title: '為什麼一上台或一緊張，喉嚨就容易緊？心理輔導視角的發聲小練習',
+          date: '2026-10-18',
+          readTime: '4 分鐘閱讀',
+          summary: '結合心理輔導與歌唱教學經驗，帶你理解「緊張」其實是身體想幫你表現好，而不是敵人。',
+          content:
+            '很多學生在私下練唱時音準與音色都很自然，但只要老師在旁邊聽、要錄音，或是站上舞台，喉嚨就像被綁住一樣緊。\n\n從心理輔導的角度來看，緊張往往來自「擔心表現不好、怕被評價」的預期焦慮。當大腦偵測到壓力時，身體會自動把呼吸拉高、肩膀與下巴收緊。\n\n下次在練唱或上場前，不妨先做三個步驟：\n1. 雙腳踩穩地板，感覺腳底與地面的接觸，把注意力從腦袋裡的「等一下會不會出錯」帶回身體。\n2. 吐氣比吸氣慢一點，讓副交感神經慢慢回穩，不要急著用大吸氣硬撐。\n3. 告訴自己：「我不是來證明自己完美，我是來把這首歌的故事唱給大家聽。」當焦點回到音樂與表達，聲音往往會跟著鬆開。',
+        },
+        {
+          id: 'art-2',
+          category: '音樂劇與美聲',
+          title: '音樂劇唱法與美聲花腔，對日常唱歌有什麼幫助？',
+          date: '2026-09-25',
+          readTime: '5 分鐘閱讀',
+          summary: '音樂劇重視戲劇與咬字張力，美聲花腔重視氣息與靈活度，兩者如何讓你的聲音更有層次？',
+          content:
+            '不少人聽到「美聲花腔女高音」或「音樂劇聲樂」，會覺得那離流行歌很遠；其實這兩種訓練對任何想把歌唱好的人都非常實用。\n\n美聲與花腔訓練能幫你建立更穩定的氣息流動與聲帶協調度，讓音域銜接更滑順，不容易靠喉嚨硬擠高音；而音樂劇訓練則非常強調「你在對誰說話、這句話的情緒是什麼、字句的重音在哪裡」。\n\n就算你平常只唱流行歌或 KTV，只要懂得把「清楚的語意與情緒」放進旋律裡，哪怕音域不是最寬，也能唱出讓人停下來聽的感染力。',
+        },
+        {
+          id: 'art-3',
+          category: '兒童音樂',
+          title: '給兒童歌唱與鋼琴家長：如何在家陪孩子建立快樂的音樂感？',
+          date: '2026-08-30',
+          readTime: '4 分鐘閱讀',
+          summary: '兒童學唱歌與學鋼琴最怕變成「每天被唸練琴」，用遊戲與傾聽陪伴孩子走得更遠。',
+          content:
+            '在教兒童音樂歌唱與兒童鋼琴時，我最常跟家長分享的一句話是：童年早期的音樂學習，最重要的是「喜歡音樂」與「願意嘗試」，而不是一開始就追求完美無瑕。\n\n針對兒童歌唱，孩子聲帶仍在發育，重點在於自然、輕鬆地唱歌與聽辨音高、節奏，千萬不要讓孩子為了模仿大人或高音而喊叫。\n\n針對兒童鋼琴，建議把每天練琴拆成短時間、有明確小目標的片段，例如先拍手數拍子、再分左右手慢練一小段。當孩子感受到「我做到了」的成就感，音樂就會成為他們一輩子喜歡的朋友。',
+        },
+      ],
+       videos: [
+        {
+          id: 'vid-1',
+          title: '《The Sound of Music - Medley》真善美音樂劇選粹－《眾蝶花語》',
+          year: '2025',
+          venue: '舞台演出精選',
+          url: 'https://youtu.be/J3uSPnlSI0A?si=3RM0zGsMndc0HlXo',
+          note: '成功愛樂合唱團 2025 年度公演 In中山堂音樂廳',
+        },
+        {
+          id: 'vid-2',
+          title: '《The Girl in 14G》 演唱：張詩佳/鋼琴合作：張絜宇',
+          year: '2024',
+          venue: '現場演出',
+          url: 'https://youtu.be/9I8K96-xge8?si=3StU9irMhR4GR3RY',
+          note: '音樂劇之夜 張詩佳獨唱音樂會 In露西雅咖啡聽 ',
+        },
+      ],
+      contact: {
+        email: 'shijia34712@gmail.com',
+        instagram: 'jessica.chang0420',
+        instagramUrl: 'https://www.instagram.com/jessica.chang0420/',
+        lineId: '@jessica.music',
+        lineUrl: 'https://line.me/R/ti/p/@130jkvpm',
+        replyNote: '教學與演出期間較忙，將於每日固定時段依序回覆官方 LINE 訊息；預約時歡迎註明想學的課程與上課地點偏好（老師工作室／陽光 Park／黃石音樂教室）。',
+      },
+    };
+
+    const STORAGE_KEY = 'jessica_chang_vocal_studio_v1';
+
+    function cloneDefaultData() {
+      return JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+
+    function loadData() {
+      return cloneDefaultData();
+    }
+
+    let state = {
+      data: loadData(),
+      isEdit: false,
+      activeArticleId: null,
+      timelineFilter: 'featured',
+      selectedLocation: 'home',
+      isSunshineResident: true,
+      inquiryCourse: '成人一對一歌唱・音樂劇・美聲指導',
+      inquiryTimeSlot: '平日晚間或週末時段，希望先了解體驗課與空檔',
+      copiedInquiry: false,
+      toastMessage: '',
+    };
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+      } catch (e) {
+        // ignore storage quota errors
+      }
+    }
+
+    function showToast(msg) {
+      state.toastMessage = msg;
+      render();
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        state.toastMessage = '';
+        render();
+      }, 2800);
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return '';
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : '';
+    }
+
+    function getKindLabel(kind) {
+      if (kind === 'award') return '獎項';
+      if (kind === 'coaching') return '指導';
+      return '演出';
+    }
+
+    function getKindBadgeClass(kind) {
+      if (kind === 'award') {
+        return 'bg-amber-50 text-amber-800 border-amber-200/80';
+      }
+      if (kind === 'coaching') {
+        return 'bg-rose-soft text-rose-deep border-rose-200/80';
+      }
+      return 'bg-stone-100 text-cocoa-ink border-stone-200/90';
+    }
+
+    function computeCoursePricing(course) {
+      const isHome = state.selectedLocation === 'home';
+      const extraHuangshi = !isHome ? (Number(state.data.locations.huangshiExtraFee) || 200) : 0;
+      const sunshineDisc = isHome && state.isSunshineResident ? (Number(state.data.locations.sunshineDiscountPerSession) || 150) : 0;
+
+      const regularPrice = Math.max(500, Number(course.basePrice) + extraHuangshi - sunshineDisc);
+      const trialPrice = Math.max(400, Number(course.trialBasePrice) + extraHuangshi - sunshineDisc);
+
+      return { regularPrice, trialPrice, extraHuangshi, sunshineDisc, isHome };
+    }
+
+    function buildLineInquiryText() {
+      const locLabel =
+        state.selectedLocation === 'home'
+          ? state.isSunshineResident
+            ? '老師工作室／陽光 Park 社區（陽光 Park 住戶優惠）'
+            : '老師工作室／陽光 Park 社區（一般居家／社區方案）'
+          : `科技大樓・黃石音樂教室（每節 +$${Number(state.data.locations.huangshiExtraFee) || 200} 場地費）`;
+
+      return [
+        `您好佳佳老師，我想洽詢音樂課程：`,
+        `・課程方向：${state.inquiryCourse}`,
+        `・偏好地點：${locLabel}`,
+        `・方便時段與需求：${state.inquiryTimeSlot}`,
+      ].join('\n');
+    }
+
+    function copyInquiryText() {
+      const text = buildLineInquiryText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          state.copiedInquiry = true;
+          showToast('已複製預約訊息，可直接貼到官方 LINE 傳送！');
+          setTimeout(() => {
+            state.copiedInquiry = false;
+            render();
+          }, 2200);
+        }).catch(() => {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      state.copiedInquiry = true;
+      showToast('已複製預約訊息，可直接貼到官方 LINE 傳送！');
+      setTimeout(() => {
+        state.copiedInquiry = false;
+        render();
+      }, 2200);
+    }
+
+    function downloadUpdatedHtml() {
+      const serialized = JSON.stringify(state.data, null, 2).replace(/<\/script>/gi, '<\\/script>');
+      let docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      docHtml = docHtml.replace(/<body class="([^"]*?)\s*edit-active([^"]*?)"/, '<body class="$1$2"');
+      docHtml = docHtml.replace(
+        /const INITIAL_DATA = \{[\s\S]*?\n    \};/,
+        `const INITIAL_DATA = ${serialized};`
+      );
+
+      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vocal_studio.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載最新更新的 vocal_studio.html 網頁檔！');
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jessica-vocal-studio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已匯出 .json 資料備份檔');
+    }
+
+    function importJsonBackup(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const base = cloneDefaultData();
+          state.data = {
+            ...base,
+            ...parsed,
+            specialtiesHeading: {
+              ...base.specialtiesHeading,
+              ...(parsed.specialtiesHeading || {}),
+            },
+            locations: {
+              ...base.locations,
+              ...(parsed.locations || {}),
+            },
+            contact: {
+              ...base.contact,
+              ...(parsed.contact || {}),
+            },
+          };
+          saveData();
+          showToast('已成功還原備份資料！');
+        } catch (err) {
+          showToast('備份檔案格式不正確，請確認為有效的 .json 檔');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (!confirm('確定要將所有內容恢復為最初預設資料嗎？您的自訂修改將會清除。')) return;
+      state.data = cloneDefaultData();
+      saveData();
+      showToast('已恢復為預設資料');
+    }
+
+    function attachEditableListeners() {
+      if (!state.isEdit) return;
+      document.querySelectorAll('[data-editable="true"]').forEach((el) => {
+        el.addEventListener('blur', () => {
+          const path = el.getAttribute('data-path');
+          if (!path) return;
+          setByPath(state.data, path, el.innerText.trim());
+          saveData();
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && el.getAttribute('data-singleline') === 'true') {
+            e.preventDefault();
+            el.blur();
+          }
+        });
+      });
+    }
+
+    function setByPath(obj, path, value) {
+      const parts = path.replace(/\[(\d+)\]/g, '.$1').split('.');
+      let curr = obj;
+      for (let i = 0; i < parts.length - 1; i++) {
+        if (curr[parts[i]] === undefined) return;
+        curr = curr[parts[i]];
+      }
+      curr[parts[parts.length - 1]] = value;
+    }
+
+    function getThemeClass(theme) {
+      if (theme === 'sakura') return 'theme-sakura';
+      if (theme === 'velvet') return 'theme-velvet';
+      return 'theme-powder';
+    }
+
+    function render() {
+      document.body.className = `${getThemeClass(state.data.theme)} antialiased selection:bg-rose-blush selection:text-rose-deep ${state.isEdit ? 'edit-active' : ''}`;
+
+      const filteredTimeline = state.data.timeline.filter((item) => {
+        if (state.timelineFilter === 'featured') return Boolean(item.featured);
+        if (state.timelineFilter === 'all') return true;
+        return item.kind === state.timelineFilter;
+      });
+
+      const activeArticle = state.data.articles.find((a) => a.id === state.activeArticleId) || null;
+
+      const appEl = document.getElementById('app');
+      appEl.innerHTML = `
+        <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 border-b border-rose-blush/90">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-full bg-rose-soft border border-rose-dusty/30 flex items-center justify-center text-rose-deep font-display text-lg font-semibold shrink-0">J</span>
+              <div class="truncate">
+                <div class="font-serif font-semibold text-sm sm:text-base text-cocoa-ink truncate" data-editable="true" data-path="teacherName" data-singleline="true">${state.data.teacherName}</div>
+                <div class="text-[11px] text-cocoa-muted hidden sm:block truncate" data-editable="true" data-path="brandName" data-singleline="true">${state.data.brandName}</div>
+              </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-6 text-sm text-cocoa-muted">
+              <a href="#specialties" class="hover:text-rose-deep transition-colors">四大專長</a>
+              <a href="#resume" class="hover:text-rose-deep transition-colors">簡歷與經歷</a>
+              <a href="#locations-courses" class="hover:text-rose-deep transition-colors">地點與課程</a>
+              <a href="#rules" class="hover:text-rose-deep transition-colors">教學規定</a>
+              <a href="#articles" class="hover:text-rose-deep transition-colors">歌唱專欄</a>
+              <a href="#videos" class="hover:text-rose-deep transition-colors">演出影片</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                onclick="downloadUpdatedHtml()"
+                title="將目前修改直接寫入網頁檔下載，重整或上傳外網皆可保留"
+                class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium border border-rose-dusty/40 bg-rose-soft/70 text-rose-deep hover:bg-rose-soft transition-all"
+              >
+                <span>下載最新網頁</span>
+              </button>
+              <button
+                onclick="toggleEditMode()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all shadow-sm ${
+                  state.isEdit
+                    ? 'bg-cocoa-ink text-white hover:bg-cocoa-muted'
+                    : 'bg-rose-deep text-white hover:bg-rose-dusty'
+                }"
+              >
+                <span>${state.isEdit ? '完成編輯' : '管理員編輯'}</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <section id="top" class="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 bg-gradient-to-b from-rose-soft/70 via-ivory-base to-ivory-base">
+          <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-rose-blush text-xs sm:text-sm text-rose-deep shadow-soft mb-6" data-editable="true" data-path="heroBadge" data-singleline="true">
+              ${state.data.heroBadge}
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-cocoa-ink leading-tight tracking-tight mb-5">
+              <span class="block" data-editable="true" data-path="heroTitleLine1" data-singleline="true">${state.data.heroTitleLine1}</span>
+              <span class="block text-rose-deep mt-1" data-editable="true" data-path="heroTitleLine2" data-singleline="true">${state.data.heroTitleLine2}</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-cocoa-muted leading-relaxed mb-8" data-editable="true" data-path="heroSubtitle">
+              ${state.data.heroSubtitle}
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+              <a href="#locations-courses" class="px-6 py-3 rounded-full bg-rose-deep text-white text-sm sm:text-base font-medium hover:bg-rose-dusty transition-all shadow-soft">
+                查看課程與地點方案
+              </a>
+              <a href="#contact-line" class="px-6 py-3 rounded-full bg-white border border-rose-dusty/35 text-cocoa-ink text-sm sm:text-base font-medium hover:border-rose-deep hover:text-rose-deep transition-all">
+                透過官方 LINE 洽詢體驗
+              </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center">
+              ${state.data.stats
+                .map(
+                  (st, idx) => `
+                <div class="bg-white/90 rounded-2xl p-4 sm:p-5 border border-rose-blush/80 shadow-card">
+                  <div class="font-serif text-2xl sm:text-3xl font-bold text-rose-deep mb-1" data-editable="true" data-path="stats[${idx}].value" data-singleline="true">${st.value}</div>
+                  <div class="text-xs sm:text-sm text-cocoa-muted leading-snug" data-editable="true" data-path="stats[${idx}].label">${st.label}</div>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section id="specialties" class="py-16 sm:py-20 px-4 sm:px-6 bg-ivory-warm/60 border-y border-rose-blush/70">
+          <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+              <div
+                class="text-xs font-semibold tracking-[0.2em] text-rose-dusty uppercase mb-2"
+                data-editable="true"
+                data-path="specialtiesHeading.eyebrow"
+                data-singleline="true"
+              >${state.data.specialtiesHeading.eyebrow}</div>
+              <h2
+                class="font-serif text-2xl sm:text-4xl font-bold text-cocoa-ink mb-3"
+                data-editable="true"
+                data-path="specialtiesHeading.title"
+                data-singleline="true"
+              >${state.data.specialtiesHeading.title}</h2>
+              <div class="w-12 h-1 bg-champagne mx-auto rounded-full mb-4"></div>
+              <p
+                class="text-sm sm:text-base text-cocoa-muted leading-relaxed"
+                data-editable="true"
+                data-path="specialtiesHeading.desc"
+              >${state.data.specialtiesHeading.desc}</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-7">
+              ${state.data.specialties
+                .map(
+                  (sp, idx) => `
+                <div class="bg-white rounded-2xl p-6 border border-rose-blush shadow-card hover:shadow-soft transition-shadow">
+                  <div class="text-xs font-display italic text-champagne text-base mb-1" data-editable="true" data-path="specialties[${idx}].tag" data-singleline="true">${sp.tag}</div>
+                  <h3 class="font-serif text-xl font-bold text-cocoa-ink mb-2.5" data-editable="true" data-path="specialties[${idx}].title" data-singleline="true">${sp.title}</h3>
+                  <p class="text-sm sm:text-base text-cocoa-muted leading-relaxed" data-editable="true" data-path="specialties[${idx}].desc">${sp.desc}</p>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="bg-rose-soft/75 border border-rose-dusty/25 rounded-2xl p-5 sm:p-6 text-sm sm:text-base text-cocoa-ink leading-relaxed" data-editable="true" data-path="psychNote">
+              ${state.data.psychNote}
+            </div>
+          </div>
+        </section>
+
+        <section id="resume" class="py-16 sm:py-24 px-4 sm:px-6 bg-ivory-base">
+          <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div>
+                <div class="text-xs font-semibold tracking-[0.2em] text-rose-dusty uppercase mb-2">CURRICULUM VITAE & STAGE</div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-cocoa-ink">學歷背景・教學經驗・演出與獲獎經歷</h2>
+              </div>
+              ${
+                state.isEdit
+                  ? `<button onclick="addTimelineItem()" class="self-start md:self-auto px-4 py-2 rounded-full bg-rose-deep text-white text-xs sm:text-sm font-medium hover:bg-rose-dusty transition-colors">+ 新增一筆經歷</button>`
+                  : ''
+              }
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+              <div class="bg-white rounded-2xl p-6 border border-rose-blush shadow-card">
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-cocoa-ink mb-4 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-rose-deep"></span> 學歷背景
+                </h3>
+                <div class="space-y-4">
+                  ${state.data.education
+                    .map(
+                      (edu, idx) => `
+                    <div class="p-4 rounded-xl bg-ivory-warm/70 border border-rose-blush/70">
+                      <div class="font-serif font-bold text-base sm:text-lg text-cocoa-ink" data-editable="true" data-path="education[${idx}].degree" data-singleline="true">${edu.degree}</div>
+                      <div class="text-sm font-medium text-rose-deep mb-1" data-editable="true" data-path="education[${idx}].school" data-singleline="true">${edu.school}</div>
+                      <div class="text-xs sm:text-sm text-cocoa-muted" data-editable="true" data-path="education[${idx}].note">${edu.note}</div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-6 border border-rose-blush shadow-card">
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-cocoa-ink mb-4 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-rose-deep"></span> 教學與聲樂指導經歷
+                </h3>
+                <ul class="space-y-2.5">
+                  ${state.data.teachingExperience
+                    .map(
+                      (te, idx) => `
+                    <li class="flex items-center justify-between gap-3 p-3 rounded-xl bg-ivory-warm/70 border border-rose-blush/70 text-sm sm:text-base">
+                      <span class="font-medium text-cocoa-ink" data-editable="true" data-path="teachingExperience[${idx}].org" data-singleline="true">${te.org}</span>
+                      <span class="text-xs sm:text-sm px-2.5 py-1 rounded-full bg-rose-soft text-rose-deep shrink-0" data-editable="true" data-path="teachingExperience[${idx}].role" data-singleline="true">${te.role}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-cocoa-ink">獎項榮譽與舞台經歷時間軸</h3>
+              <div class="flex flex-wrap gap-2">
+                ${[
+                  { key: 'featured', label: '精選里程碑' },
+                  { key: 'all', label: '全部完整履歷' },
+                  { key: 'performance', label: '演出' },
+                  { key: 'coaching', label: '指導' },
+                  { key: 'award', label: '獎項' },
+                ]
+                  .map(
+                    (tab) => `
+                  <button
+                    onclick="setTimelineFilter('${tab.key}')"
+                    class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                      state.timelineFilter === tab.key
+                        ? 'bg-rose-deep text-white shadow-sm'
+                        : 'bg-white text-cocoa-muted border border-rose-blush hover:text-rose-deep'
+                    }"
+                  >${tab.label}</button>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="space-y-3.5">
+              ${filteredTimeline
+                .map((item) => {
+                  const realIndex = state.data.timeline.findIndex((x) => x.id === item.id);
+                  return `
+                  <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-blush shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span class="font-serif font-bold text-sm sm:text-base text-rose-deep" data-editable="true" data-path="timeline[${realIndex}].year" data-singleline="true">${item.year}</span>
+
+                        ${
+                          state.isEdit
+                            ? `
+                          <div class="inline-flex items-center rounded-full border border-rose-dusty/40 bg-ivory-warm p-0.5" role="group" aria-label="選擇類別">
+                            ${['performance', 'coaching', 'award']
+                              .map(
+                                (k) => `
+                              <button
+                                type="button"
+                                onclick="setTimelineKind(${realIndex}, '${k}')"
+                                class="px-2 py-0.5 rounded-full text-[11px] leading-tight font-medium transition-colors ${
+                                  item.kind === k
+                                    ? 'bg-rose-deep text-white'
+                                    : 'text-cocoa-muted hover:text-rose-deep'
+                                }"
+                              >${getKindLabel(k)}</button>
+                            `
+                              )
+                              .join('')}
+                          </div>
+                        `
+                            : `
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] leading-tight font-medium border ${getKindBadgeClass(item.kind)}">
+                            ${getKindLabel(item.kind)}
+                          </span>
+                        `
+                        }
+
+                        ${
+                          state.isEdit
+                            ? `
+                          <button
+                            type="button"
+                            onclick="toggleTimelineFeatured(${realIndex})"
+                            class="px-2 py-0.5 rounded-full text-[11px] leading-tight border ${
+                              item.featured
+                                ? 'bg-champagne/20 text-cocoa-ink border-champagne/50'
+                                : 'bg-white text-cocoa-light border-stone-200'
+                            }"
+                          >${item.featured ? '★ 精選中' : '☆ 設為精選'}</button>
+                        `
+                            : ''
+                        }
+                      </div>
+
+                      <div class="font-serif font-bold text-base sm:text-lg text-cocoa-ink" data-editable="true" data-path="timeline[${realIndex}].title" data-singleline="true">${item.title}</div>
+                      <div class="text-xs sm:text-sm text-cocoa-muted mt-0.5" data-editable="true" data-path="timeline[${realIndex}].detail">${item.detail}</div>
+                    </div>
+
+                    ${
+                      state.isEdit
+                        ? `
+                      <button
+                        type="button"
+                        onclick="deleteTimelineItem(${realIndex})"
+                        class="self-end sm:self-center px-3 py-1.5 rounded-xl text-xs font-medium bg-red-50 text-red-600 hover:bg-red-100 transition-colors shrink-0"
+                      >刪除</button>
+                    `
+                        : ''
+                    }
+                  </div>
+                `;
+                })
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section id="locations-courses" class="py-16 sm:py-24 px-4 sm:px-6 bg-ivory-warm/70 border-y border-rose-blush/80">
+          <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+              <div class="text-xs font-semibold tracking-[0.2em] text-rose-dusty uppercase mb-2">LOCATIONS & COURSES</div>
+              <h2 class="font-serif text-2xl sm:text-4xl font-bold text-cocoa-ink mb-3">雙上課地點彈性方案與課程</h2>
+              <p class="text-sm sm:text-base text-cocoa-muted">
+                可依您的交通便利性、社區地緣與預算彈性選擇：在老師工作室／陽光 Park 社區享有較優惠方案與體驗課優惠；前往科技大樓黃石音樂教室則每節另加收 $200 場地費。
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+              <div
+                onclick="selectLocation('home')"
+                class="cursor-pointer rounded-2xl p-6 transition-all border-2 ${
+                  state.selectedLocation === 'home'
+                    ? 'bg-white border-rose-deep shadow-soft'
+                    : 'bg-white/80 border-rose-blush hover:border-rose-dusty'
+                }"
+              >
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-soft text-rose-deep" data-editable="true" data-path="locations.homeBadge" data-singleline="true">${state.data.locations.homeBadge}</span>
+                  <span class="text-xs font-medium ${state.selectedLocation === 'home' ? 'text-rose-deep font-bold' : 'text-cocoa-light'}">${state.selectedLocation === 'home' ? '● 目前試算中' : '點此切換試算'}</span>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-cocoa-ink mb-2" data-editable="true" data-path="locations.homeTitle" data-singleline="true">${state.data.locations.homeTitle}</h3>
+                <p class="text-sm text-cocoa-muted leading-relaxed mb-4" data-editable="true" data-path="locations.homeDesc">${state.data.locations.homeDesc}</p>
+
+                <label onclick="event.stopPropagation()" class="inline-flex items-center gap-2 text-xs sm:text-sm text-cocoa-ink bg-ivory-warm px-3 py-2 rounded-xl border border-rose-blush cursor-pointer">
+                  <input
+                    type="checkbox"
+                    ${state.isSunshineResident ? 'checked' : ''}
+                    onchange="toggleSunshineResident(this.checked)"
+                    class="rounded accent-rose-deep"
+                  />
+                  <span>我是「陽光 Park」社區住戶（享專屬社區優惠價 -$${Number(state.data.locations.sunshineDiscountPerSession) || 150}/堂）</span>
+                </label>
+              </div>
+
+              <div
+                onclick="selectLocation('huangshi')"
+                class="cursor-pointer rounded-2xl p-6 transition-all border-2 ${
+                  state.selectedLocation === 'huangshi'
+                    ? 'bg-white border-rose-deep shadow-soft'
+                    : 'bg-white/80 border-rose-blush hover:border-rose-dusty'
+                }"
+              >
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-cocoa-ink" data-editable="true" data-path="locations.huangshiBadge" data-singleline="true">${state.data.locations.huangshiBadge}</span>
+                  <span class="text-xs font-medium ${state.selectedLocation === 'huangshi' ? 'text-rose-deep font-bold' : 'text-cocoa-light'}">${state.selectedLocation === 'huangshi' ? '● 目前試算中' : '點此切換試算'}</span>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-cocoa-ink mb-2" data-editable="true" data-path="locations.huangshiTitle" data-singleline="true">${state.data.locations.huangshiTitle}</h3>
+                <p class="text-sm text-cocoa-muted leading-relaxed" data-editable="true" data-path="locations.huangshiDesc">${state.data.locations.huangshiDesc}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${state.data.courses
+                .map((c, idx) => {
+                  const pricing = computeCoursePricing(c);
+                  return `
+                  <div class="bg-white rounded-2xl p-6 border ${c.popular ? 'border-rose-dusty/70 shadow-soft' : 'border-rose-blush shadow-card'} flex flex-col justify-between">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-rose-soft text-rose-deep" data-editable="true" data-path="courses[${idx}].tag" data-singleline="true">${c.tag}</span>
+                        <span class="text-xs text-cocoa-muted" data-editable="true" data-path="courses[${idx}].duration" data-singleline="true">${c.duration}</span>
+                      </div>
+                      <h3 class="font-serif text-xl font-bold text-cocoa-ink mb-2" data-editable="true" data-path="courses[${idx}].name" data-singleline="true">${c.name}</h3>
+                      <p class="text-sm text-cocoa-muted leading-relaxed mb-4" data-editable="true" data-path="courses[${idx}].desc">${c.desc}</p>
+                      <ul class="space-y-1.5 mb-5 text-xs sm:text-sm text-cocoa-ink">
+                        ${c.points
+                          .map(
+                            (pt, pIdx) => `
+                          <li class="flex items-start gap-2">
+                            <span class="text-rose-deep font-bold">✓</span>
+                            <span data-editable="true" data-path="courses[${idx}].points[${pIdx}]">${pt}</span>
+                          </li>
+                        `
+                          )
+                          .join('')}
+                      </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-rose-blush/80 flex flex-wrap items-end justify-between gap-3">
+                      <div>
+                        <div class="text-xs text-cocoa-muted">
+                          ${pricing.isHome ? (pricing.sunshineDisc > 0 ? '陽光 Park 社區優惠價' : '工作室／居家優惠價') : `黃石教室含場地費 (+$${pricing.extraHuangshi})`}
+                        </div>
+                        <div class="font-serif text-2xl font-bold text-rose-deep">$${pricing.regularPrice.toLocaleString()} <span class="text-xs font-sans font-normal text-cocoa-muted">/ 堂</span></div>
+                        <div class="text-xs text-cocoa-muted mt-0.5">體驗課優惠價：<strong class="text-cocoa-ink">$${pricing.trialPrice.toLocaleString()}</strong></div>
+                      </div>
+                      <a
+                        href="#contact-line"
+                        onclick="pickCourseForInquiry('${c.name.replace(/'/g, "\\'")}')"
+                        class="px-4 py-2 rounded-full bg-rose-deep text-white text-xs sm:text-sm font-medium hover:bg-rose-dusty transition-colors"
+                      >預約此課程</a>
+                    </div>
+                  </div>
+                `;
+                })
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section id="rules" class="py-16 sm:py-20 px-4 sm:px-6 bg-ivory-base">
+          <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+              <div class="text-xs font-semibold tracking-[0.2em] text-rose-dusty uppercase mb-2">STUDIO GUIDELINES</div>
+              <h2 class="font-serif text-2xl sm:text-4xl font-bold text-cocoa-ink">教學規定與上課說明</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${state.data.rules
+                .map(
+                  (r, idx) => `
+                <div class="bg-white rounded-2xl p-6 border border-rose-blush shadow-card">
+                  <div class="flex items-center gap-2.5 mb-2.5">
+                    <span class="w-6 h-6 rounded-full bg-rose-soft text-rose-deep text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                    <h3 class="font-serif text-lg font-bold text-cocoa-ink" data-editable="true" data-path="rules[${idx}].title" data-singleline="true">${r.title}</h3>
+                  </div>
+                  <p class="text-sm text-cocoa-muted leading-relaxed" data-editable="true" data-path="rules[${idx}].content">${r.content}</p>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section id="articles" class="py-16 sm:py-20 px-4 sm:px-6 bg-ivory-warm/60 border-y border-rose-blush/80">
+          <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+              <div class="text-xs font-semibold tracking-[0.2em] text-rose-dusty uppercase mb-2">VOCAL & MUSIC NOTES</div>
+              <h2 class="font-serif text-2xl sm:text-4xl font-bold text-cocoa-ink">歌唱、音樂劇與兒童音樂專欄</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${state.data.articles
+                .map(
+                  (art, idx) => `
+                <article class="bg-white rounded-2xl p-6 border border-rose-blush shadow-card flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 text-xs text-cocoa-muted mb-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-rose-soft text-rose-deep font-medium" data-editable="true" data-path="articles[${idx}].category" data-singleline="true">${art.category}</span>
+                      <span>${art.date}</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-cocoa-ink mb-2 leading-snug" data-editable="true" data-path="articles[${idx}].title" data-singleline="true">${art.title}</h3>
+                    <p class="text-sm text-cocoa-muted leading-relaxed mb-4" data-editable="true" data-path="articles[${idx}].summary">${art.summary}</p>
+                  </div>
+                  <button
+                    onclick="openArticle('${art.id}')"
+                    class="self-start text-sm font-medium text-rose-deep hover:text-rose-dusty underline underline-offset-4"
+                  >閱讀全文 →</button>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section id="videos" class="py-16 sm:py-20 px-4 sm:px-6 bg-ivory-base">
+          <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+              <div class="text-xs font-semibold tracking-[0.2em] text-rose-dusty uppercase mb-2">PERFORMANCE ARCHIVE</div>
+              <h2 class="font-serif text-2xl sm:text-4xl font-bold text-cocoa-ink">演出與合聲影片集</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${state.data.videos
+                .map((vid, idx) => {
+                  const ytId = extractYouTubeId(vid.url);
+                  return `
+                  <div class="bg-white rounded-2xl overflow-hidden border border-rose-blush shadow-card">
+                    <div class="aspect-video bg-stone-900 relative">
+                      ${
+                        ytId
+                          ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}" title="${vid.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+                          : `<div class="w-full h-full flex items-center justify-center text-white/80 text-sm p-4 text-center">請在編輯模式輸入有效的 YouTube 影片連結</div>`
+                      }
+                    </div>
+                    <div class="p-5">
+                      <div class="text-xs text-rose-deep font-medium mb-1">${vid.year} ・ ${vid.venue}</div>
+                      <h3 class="font-serif text-lg font-bold text-cocoa-ink mb-1.5" data-editable="true" data-path="videos[${idx}].title" data-singleline="true">${vid.title}</h3>
+                      <p class="text-xs sm:text-sm text-cocoa-muted mb-2" data-editable="true" data-path="videos[${idx}].note">${vid.note}</p>
+                      ${
+                        state.isEdit
+                          ? `<div class="mt-2"><label class="block text-xs text-cocoa-muted mb-1">YouTube 網址：</label><input type="text" value="${vid.url}" onchange="updateVideoUrl(${idx}, this.value)" class="w-full text-xs px-3 py-2 rounded-lg border border-rose-dusty/40 bg-ivory-warm" /></div>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                `;
+                })
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact-line" class="py-16 sm:py-24 px-4 sm:px-6 bg-rose-soft/60 border-t border-rose-blush">
+          <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-rose-blush shadow-soft">
+              <div class="text-xs font-semibold tracking-[0.2em] text-rose-dusty uppercase mb-2">OFFICIAL LINE & CONTACT</div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa-ink mb-3">推薦透過官方 LINE 洽詢與排課</h2>
+              <p class="text-sm text-cocoa-muted leading-relaxed mb-6" data-editable="true" data-path="contact.replyNote">
+                ${state.data.contact.replyNote}
+              </p>
+
+              <div class="space-y-3 text-sm mb-6">
+                <div class="p-3.5 rounded-xl bg-ivory-warm border border-rose-blush/80 flex items-center justify-between gap-2">
+                  <span class="text-cocoa-muted">官方 LINE ID</span>
+                  <span class="font-medium text-cocoa-ink" data-editable="true" data-path="contact.lineId" data-singleline="true">${state.data.contact.lineId}</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-ivory-warm border border-rose-blush/80 flex items-center justify-between gap-2">
+                  <span class="text-cocoa-muted">Gmail 信箱</span>
+                  <a href="mailto:${state.data.contact.email}" class="font-medium text-rose-deep hover:underline break-all" data-editable="true" data-path="contact.email" data-singleline="true">${state.data.contact.email}</a>
+                </div>
+                <div class="p-3.5 rounded-xl bg-ivory-warm border border-rose-blush/80 flex items-center justify-between gap-2">
+                  <span class="text-cocoa-muted">Instagram</span>
+                  <a href="${state.data.contact.instagramUrl}" target="_blank" rel="noopener noreferrer" class="font-medium text-rose-deep hover:underline" data-editable="true" data-path="contact.instagram" data-singleline="true">${state.data.contact.instagram}</a>
+                </div>
+              </div>
+
+              <a
+                href="${state.data.contact.lineUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-rose-deep text-white font-medium hover:bg-rose-dusty transition-all shadow-soft"
+              >
+                <span>前往官方 LINE 聯繫佳佳老師</span>
+              </a>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-rose-blush shadow-card">
+              <h3 class="font-serif text-xl font-bold text-cocoa-ink mb-2">一鍵產生 LINE 詢問訊息</h3>
+              <p class="text-xs sm:text-sm text-cocoa-muted mb-4">
+                選好想學的課程與上課地點後，按複製即可直接貼到官方 LINE 傳送，省去來回打字。
+              </p>
+
+              <div class="space-y-4 text-sm">
+                <div>
+                  <label class="block text-xs font-medium text-cocoa-ink mb-1.5">選擇想洽詢的課程</label>
+                  <select
+                    onchange="updateInquiryCourse(this.value)"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-rose-blush bg-ivory-warm text-cocoa-ink"
+                  >
+                    ${state.data.courses
+                      .map(
+                        (c) => `<option value="${c.name}" ${state.inquiryCourse === c.name ? 'selected' : ''}>${c.name}</option>`
+                      )
+                      .join('')}
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium text-cocoa-ink mb-1.5">補充您的方便時段、年齡或問題</label>
+                  <textarea
+                    rows="3"
+                    onchange="updateInquirySlot(this.value)"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-rose-blush bg-ivory-warm text-cocoa-ink"
+                  >${state.inquiryTimeSlot}</textarea>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-ivory-warm/90 border border-rose-blush text-xs text-cocoa-muted whitespace-pre-line leading-relaxed">${buildLineInquiryText()}</div>
+
+                <button
+                  type="button"
+                  onclick="copyInquiryText()"
+                  class="w-full px-5 py-3 rounded-full border border-rose-deep text-rose-deep font-medium hover:bg-rose-soft transition-colors"
+                >
+                  ${state.copiedInquiry ? '✓ 已複製訊息內容' : '一鍵複製預約訊息'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="py-8 px-4 sm:px-6 bg-cocoa-ink text-white/80 text-center text-xs sm:text-sm">
+          <div class="max-w-6xl mx-auto">
+            <div class="font-serif text-base text-white mb-1">${state.data.teacherName} ・ ${state.data.brandName}</div>
+            <div>© ${new Date().getFullYear()} All Rights Reserved. 歌唱・音樂劇・阿卡貝拉・兒童歌唱與鋼琴教學</div>
+          </div>
+        </footer>
+
+        ${
+          state.isEdit
+            ? `
+          <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-3xl bg-cocoa-ink text-white rounded-2xl px-4 py-3 shadow-float border border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>編輯模式已開啟（點擊文字直接改，或切換演出/指導/獎項）</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select onchange="changeTheme(this.value)" class="px-2.5 py-1.5 rounded-lg bg-white/15 text-white border border-white/20">
+                <option value="powder" ${state.data.theme === 'powder' ? 'selected' : ''}>柔霧玫瑰粉</option>
+                <option value="sakura" ${state.data.theme === 'sakura' ? 'selected' : ''}>晨曦櫻花粉</option>
+                <option value="velvet" ${state.data.theme === 'velvet' ? 'selected' : ''}>絲絨乾燥玫瑰</option>
+              </select>
+              <button onclick="downloadUpdatedHtml()" class="px-3 py-1.5 rounded-lg bg-rose-dusty text-white font-medium hover:bg-rose-deep">下載最新網頁 (.html)</button>
+              <button onclick="exportJsonBackup()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25">匯出備份</button>
+              <label class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 cursor-pointer">
+                匯入備份
+                <input type="file" accept=".json" class="hidden" onchange="importJsonBackup(this.files[0])" />
+              </label>
+              <button onclick="resetAllData()" class="px-3 py-1.5 rounded-lg bg-red-500/80 hover:bg-red-500">還原預設</button>
+            </div>
+          </div>
+        `
+            : ''
+        }
+
+        ${
+          activeArticle
+            ? `
+          <div onclick="closeArticle()" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+            <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto custom-scrollbar p-6 sm:p-8 shadow-float border border-rose-blush">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-rose-soft text-rose-deep">${activeArticle.category}</span>
+                <button onclick="closeArticle()" class="text-sm text-cocoa-muted hover:text-cocoa-ink">關閉 ✕</button>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-cocoa-ink mb-2">${activeArticle.title}</h3>
+              <div class="text-xs text-cocoa-muted mb-5">${activeArticle.date} ・ ${activeArticle.readTime}</div>
+              <div class="text-sm sm:text-base text-cocoa-ink leading-relaxed whitespace-pre-line">${activeArticle.content}</div>
+            </div>
+          </div>
+        `
+            : ''
+        }
+
+        ${
+          state.toastMessage
+            ? `
+          <div class="fixed top-20 right-4 z-50 bg-cocoa-ink text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-float">
+            ${state.toastMessage}
+          </div>
+        `
+            : ''
+        }
+      `;
+
+      attachEditableListeners();
+    }
+
+    window.toggleEditMode = function () {
+      state.isEdit = !state.isEdit;
+      render();
+      showToast(state.isEdit ? '已進入管理員編輯模式' : '已儲存並離開編輯模式');
+    };
+
+    window.changeTheme = function (theme) {
+      state.data.theme = theme;
+      saveData();
+      render();
+    };
+
+    window.setTimelineFilter = function (filter) {
+      state.timelineFilter = filter;
+      render();
+    };
+
+    window.setTimelineKind = function (index, kind) {
+      if (!state.data.timeline[index]) return;
+      state.data.timeline[index].kind = kind;
+      saveData();
+      render();
+    };
+
+    window.toggleTimelineFeatured = function (index) {
+      if (!state.data.timeline[index]) return;
+      state.data.timeline[index].featured = !state.data.timeline[index].featured;
+      saveData();
+      render();
+    };
+
+    window.addTimelineItem = function () {
+      state.data.timeline.unshift({
+        id: 't-' + Date.now(),
+        year: '2026年',
+        kind: 'performance',
+        featured: true,
+        title: '新增演出／指導／獎項經歷標題',
+        detail: '請點擊此處輸入經歷說明',
+      });
+      saveData();
+      render();
+      showToast('已新增一筆經歷，點擊文字即可修改');
+    };
+
+    window.deleteTimelineItem = function (index) {
+      if (!confirm('確定要刪除這筆經歷嗎？')) return;
+      state.data.timeline.splice(index, 1);
+      saveData();
+      render();
+    };
+
+    window.selectLocation = function (loc) {
+      state.selectedLocation = loc;
+      render();
+    };
+
+    window.toggleSunshineResident = function (checked) {
+      state.isSunshineResident = checked;
+      render();
+    };
+
+    window.pickCourseForInquiry = function (courseName) {
+      state.inquiryCourse = courseName;
+      render();
+    };
+
+    window.updateInquiryCourse = function (val) {
+      state.inquiryCourse = val;
+      render();
+    };
+
+    window.updateInquirySlot = function (val) {
+      state.inquiryTimeSlot = val;
+      render();
+    };
+
+    window.copyInquiryText = copyInquiryText;
+    window.downloadUpdatedHtml = downloadUpdatedHtml;
+    window.exportJsonBackup = exportJsonBackup;
+    window.importJsonBackup = importJsonBackup;
+    window.resetAllData = resetAllData;
+
+    window.openArticle = function (id) {
+      state.activeArticleId = id;
+      render();
+    };
+
+    window.closeArticle = function () {
+      state.activeArticleId = null;
+      render();
+    };
+
+    window.updateVideoUrl = function (index, url) {
+      if (!state.data.videos[index]) return;
+      state.data.videos[index].url = url.trim();
+      saveData();
+      render();
+      showToast('已更新影片連結');
+    };
+
+    render();
+  </script>
+</body>
+</html>
